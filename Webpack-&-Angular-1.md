@@ -19,7 +19,6 @@ after responding to some basic questions, it should end up into something like t
   "name": "web-learning-exercise",
   "version": "1.0.0",
   "description": "exercise for web-learning",
-  "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -40,7 +39,6 @@ If you installed the webpack and angular 1 as global package like I do, you will
   "name": "web-learning-exercise",
   "version": "1.0.0",
   "description": "exercise for web-learning",
-  "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -63,4 +61,56 @@ otherwise, execute following shell commands to install them locally as this proj
 ```shell
 npm install -D webpack
 npm install --save angular
+```
+
+##5. Webpack configuration
+
+After installation, let's do some basic configurations on webpack.
+
+Webpack takes a js file ```webpack.config.js``` as it configuration file, yes, it is a js file and not a json file, which means that you can put some logic inside of your configuration file, turning it into a dynamic configuration.
+
+>#####Side note about webpack
+>Since the webpack is a module bundler that can deal with module dependencies as well, let's see 
+>the basic commands to define and refer to a module.
+>
+>**Define**:
+>To define a module in webpack environment, you must use the ```module.export```, any thing put
+>into this variable, will be returned when it is required by another module, i.e., if in a js
+>file named ```myModule.js``` you set the ```module.export``` with number ```2```, whenever you reference
+>```myModule```, it will return number ```2``` to you, and if you set the ```module.export``` with a
+>```function```, then a reference to ```myModule``` will return the same ```function``` to you.
+>
+>**Refer**:
+>To reference any module, made by you or others, you must call the function ```require```, pass 
+>the file path into this function (we will describe the file path resolution later), create a
+>variable to hold the return value and that's it!
+>
+>Also, by holding the value returned by calling the ```require``` function is one way to refer
+>to module, it is possible to just call the ```require``` function without holding it returned
+>value
+>
+>Ex.: in ```myModule.js```
+>```
+var myName = 'Roy';
+module.exports = function() {
+    return myName;
+};
+```
+
+##4. Hello world!
+
+Now that we have everything set, let's try to build an angular hello world application.
+
+There are many ways to organize your application, each with their own advantage, for this example, I'm organizing it as follow:
+```
+web-learning-exercise\
+    |--app
+        |--builds
+            |--[Built files]
+        |--modules
+        |--index.html
+        |--index.js
+    |--node_module
+        |--[Node.js modules]
+    |--package.json
 ```
